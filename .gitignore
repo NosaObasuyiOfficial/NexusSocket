@@ -1,0 +1,7 @@
+node_modules/
+package-lock.json
+.env
+tempDatabase
+/src/generated/prisma
+sdkTest/
+
