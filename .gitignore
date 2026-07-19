@@ -5,3 +5,4 @@ tempDatabase
 /src/generated/prisma
 sdkTest/
 
+dist/
