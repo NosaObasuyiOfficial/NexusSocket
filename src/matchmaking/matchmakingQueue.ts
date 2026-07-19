@@ -5,12 +5,18 @@ class MatchmakingQueue {
   private soloQueue: QueuePlayer[] = [];
   private teamQueue: Team[] = [];
 
-  addPlayer(player: QueuePlayer) {
-    const exists = this.soloQueue.some((p) => p.playerId === player.playerId);
+  addPlayer(player: QueuePlayer): boolean {
+    const existingIndex = this.soloQueue.findIndex(
+      (p) => p.playerId === player.playerId,
+    );
 
-    if (!exists) {
-      this.soloQueue.push(player);
+    if (existingIndex !== -1) {
+      this.soloQueue[existingIndex] = player;
+      return false;
     }
+
+    this.soloQueue.push(player);
+    return true;
   }
 
   // ─── Remove player from ALL queues ───────────────────────────
@@ -66,3 +72,11 @@ class MatchmakingQueue {
 }
 
 export const matchmakingQueue = new MatchmakingQueue();
+
+// addPlayer(player: QueuePlayer) {
+//   const exists = this.soloQueue.some((p) => p.playerId === player.playerId);
+
+//   if (!exists) {
+//     this.soloQueue.push(player);
+//   }
+// }

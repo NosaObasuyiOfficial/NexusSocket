@@ -46,11 +46,12 @@ function formTeamsFromSoloQueue() {
       const sameGame = firstPlayer.gameId === player.gameId;
       const sameTeamSize = firstPlayer.teamSize === player.teamSize;
       const stakeDiff = Math.abs(firstPlayer.stake - player.stake);
+      const notSameId = firstPlayer.playerId !== player.playerId;
       const withinRange = stakeDiff <= TEAM_STAKE_TOLERANCE;
 
       const groupNotFull = group.players.length < player.teamSize;
 
-      if (sameGame && sameTeamSize && withinRange && groupNotFull) {
+      if (sameGame && sameTeamSize && withinRange && groupNotFull && notSameId) {
         if(!firstPlayer.teamId || firstPlayer.teamId === ""){
           matchedKey = key;
           break;        
@@ -154,8 +155,9 @@ function matchTeams() {
       const sameGame = team1.gameId === team2.gameId;
       const sameStake = team1.stake === team2.stake;
       const sameTeamSize = team1.teamSize === team2.teamSize;
+      const notSameId = team1.playerId !== team2.playerId;
 
-      if (sameGame && sameStake && sameTeamSize) {
+      if (sameGame && sameStake && sameTeamSize && notSameId) {
         console.log(
           `Exact team match: [${team1.players.map((p: any) => p.username).join(",")}] vs [${team2.players.map((p: any) => p.username).join(",")}] at ${team1.currency}${team1.stake}`,
         );
@@ -183,8 +185,9 @@ function matchTeams() {
       const sameGame = team1.gameId === team2.gameId;
       const sameTeamSize = team1.teamSize === team2.teamSize;
       const difference = Math.abs(team1.stake - team2.stake);
+     const notSameId = team1.playerId !== team2.playerId;
 
-      if (sameGame && sameTeamSize && difference <= MAX_STAKE_DIFFERENCE) {
+      if (sameGame && sameTeamSize && difference <= MAX_STAKE_DIFFERENCE && notSameId) {
         if (!bestMatch || difference < bestMatch.difference) {
           bestMatch = {
             i,
